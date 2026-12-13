@@ -1036,6 +1036,7 @@ GameObject:
   - component: {fileID: 547145038}
   - component: {fileID: 547145037}
   - component: {fileID: 547145042}
+  - component: {fileID: 547145043}
   m_Layer: 0
   m_Name: StationMenuCanvas
   m_TagString: Untagged
@@ -1164,6 +1165,20 @@ MonoBehaviour:
   wallet: {fileID: 70019526}
   fuel: {fileID: 70019525}
   health: {fileID: 70019524}
+--- !u!114 &547145043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 547145036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1079cf16e3ec9f47bead30a9198ca85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.UI.MarketUI
+  wallet: {fileID: 70019526}
+  cargo: {fileID: 1024404740}
 --- !u!1 &579528111
 GameObject:
   m_ObjectHideFlags: 0
@@ -1989,6 +2004,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1024404740 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 122121163848775018, guid: dde4fd94be04fdb4392838b4087f6581, type: 3}
+  m_PrefabInstance: {fileID: 70019520}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1d4a68f6efc57847b948e0c19c83884, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.Cargo
 --- !u!1 &1226710279
 GameObject:
   m_ObjectHideFlags: 0
@@ -2853,6 +2879,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2013220668
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2013220670}
+  - component: {fileID: 2013220669}
+  m_Layer: 0
+  m_Name: StatusHud
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2013220669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2013220668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa77a3a30fc1c914db50c633f94a8a91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.UI.StatusHud
+  player: {fileID: 70019521}
+  topOffset: 128
+  lowFraction: 0.25
+--- !u!4 &2013220670
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2013220668}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2129302781
 GameObject:
   m_ObjectHideFlags: 0
@@ -2948,3 +3021,4 @@ SceneRoots:
   - {fileID: 1712170972}
   - {fileID: 547145041}
   - {fileID: 1940282669}
+  - {fileID: 2013220670}

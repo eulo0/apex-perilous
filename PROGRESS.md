@@ -249,3 +249,11 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 
 - A round trip (Food out, Metals back) makes +520 CR for about 80–100 s of flying plus docking, minus about 6–40 CR of fuel. Within 15 minutes a new player should end up with roughly 3–4k CR. Day 6 upgrade prices should be set against that.
 - Verified in Play mode: bought Food at 28, sold at 49 for +168 (+75%), matching the table.
+
+## D3.6 — HUD — DONE
+- What changed:
+  - `Assets/Scripts/UI/StatusHud.cs` (new `StatusHud` object in Game): a status block in the top-right under the minimap showing credits ("1,168 CR"), "CARGO 8/8 t", "FUEL 87/100" and "HULL 100/100". Fuel and hull turn red (#e83b3b) at 25% or below. Text is only rebuilt when a value changes, so no garbage per frame. Hidden before the title click and while docked.
+  - DebugHud: the FUEL/HULL/CREDITS lines moved out of it, so it shows only speed, FA and boost.
+  - Game.unity: adds MarketUI (D3.4) to StationMenuCanvas and the StatusHud object.
+- How to test: fly. The top-right shows your credits and cargo, and both update after trading. Burn fuel or take hull damage and watch them count down, going red when low.
+- Verified in Play mode: after the trade loop, it showed "632 CR / CARGO 8/8 t / FUEL 100/100 / HULL 100/100".

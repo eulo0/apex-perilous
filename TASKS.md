@@ -57,7 +57,7 @@ A new player, in one 15-minute session in a web browser on itch.io, can:
 - [x] **D3.3 Cargo**: ship cargo capacity from ShipData (start 8 tons). Cargo hold model.
 - [x] **D3.4 Market UI**: buy/sell with quantity, current price, what you paid, profit preview, credits, cargo used.
 - [x] **D3.5 Profit check**: at least one route in System A gives clear profit (~30%+). Log prices in PROGRESS.md.
-- [ ] **D3.6 HUD**: credits and cargo on the flight HUD.
+- [x] **D3.6 HUD**: credits and cargo on the flight HUD.
 
 ## Day 4 — Wed Dec 16: Combat
 - [ ] **D4.1 Health**: Shields (regenerate after a delay) + Hull. Shield hit and hull hit VFX.
