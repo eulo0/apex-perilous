@@ -161,3 +161,15 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 - How to test: watch FUEL in the top-left go down as you thrust or boost (about 5 per station trip). Ram an asteroid hard with FA off (Z) to lose hull. Dock: the Refuel/Repair buttons show prices; press 1 and 2 and the credits go down.
 - Verified in Play mode: start 1000 CR / 100 fuel / 100 hull. A 30 s boosted trip burned 5.0 fuel. With an empty tank, power was 0.15 and the ship reached only 1.8 u/s in 1 s. A 12 u/s crash took the hull from 100 to 76. In the menu, refuel 63 units cost 189 CR (1000→811) and repair 24 hull cost 96 CR (811→715), with labels switching to FULL/100%. With 10 CR and 50 fuel missing, it bought 3.3 units for 10 CR, and then said "Not enough credits".
 - Decisions: the fuel rate was raised from 0.2/s to 1/s after measuring, because FA coasts at the speed cap with almost no thrust, so 0.2/s barely moved the gauge. Jump fuel cost will be set in D5.2 against the 100 tank.
+
+## D2.6 — Navigation HUD — DONE
+- What changed:
+  - `Assets/Scripts/UI/NavHud.cs` (new `NavHud` object in Game): builds its own overlay canvas (sorting 90, under the debug HUD and menus) and rebuilds its markers on `SystemLoader.SystemLoaded`.
+    - Every station (#8ff8e2) and planet (#8fd3ff) gets a name + distance label. On screen, the label sits under the body. Off screen, an arrow sits at the edge of the camera's view rect, pointing at it, with the label just inside. It uses `cam.pixelRect`, so it follows the Pixel Perfect windowbox.
+    - Labels that would overlap (a station next to its planet) are pushed apart vertically. Stations are placed first, so they keep their spot.
+    - Minimap, top-right: north-up, 160 units to the rim, with the star (#f9c22b), planets and stations as dots. Far objects sit on the rim, and the player marker (#ffffff) turns with the ship. Rim #0b8a8f, fill #2e222f.
+    - Hidden before the title click, while docked and while paused.
+    - No garbage while flying: distance strings come from a lazy cache and only change when the rounded distance changes.
+  - Generated white sprites in `Assets/Art/UI/` (nav_arrow, ui_disc, ui_ring, ui_dot, ui_ship_marker), tinted in code. Added to CREDITS.md.
+- How to test: fly around. The arrows at the screen edge point to each station and planet, with names and distances that count down as you approach. When a target comes on screen, its arrow disappears and the label sits under it. Use the minimap (top-right) to see where things are relative to you.
+- Verified in Play mode: 5 labelled markers and 6 minimap dots. Arrows pointed the right way from two spots, for example from (150,10) Verdance Agri-Hub was at the top edge at 46 and Halcyon III at the bottom at 319. Overlapping Rustworks Yard / Halcyon II labels were separated. 0 console errors.
