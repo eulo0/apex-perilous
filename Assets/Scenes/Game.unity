@@ -388,8 +388,8 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.07266122
-    y: 0.20750989
+    x: 0.28156224
+    y: 0.2332016
     width: 0.43596733
     height: 0.5335969
   near clip plane: 0.3
@@ -815,6 +815,61 @@ MonoBehaviour:
     FrequencyGain: 1
     Duration: 1
     m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!1 &949405077
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 949405079}
+  - component: {fileID: 949405078}
+  m_Layer: 0
+  m_Name: SystemLoader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &949405078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949405077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47c8671c5d695304ca8ce540449be8c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.World.SystemLoader
+  startingSystem: {fileID: 11400000, guid: bcb589fafe205a9428d65aa2daf21a19, type: 2}
+  player: {fileID: 70019521}
+  followCamera: {fileID: 870808332}
+  stationPrefab: {fileID: 0}
+  asteroidPrefabs:
+  - {fileID: 1706418633416834267, guid: c806d3a60c286c74aa03c6e995b890bd, type: 3}
+  - {fileID: 4852346150498250, guid: ac741c3e402f0c144a92f6392be616be, type: 3}
+  - {fileID: 596100281972246131, guid: f0b5d22e58ea4d240aec74c022549834, type: 3}
+  - {fileID: 9205388817179213630, guid: 99843010c52b6d643982f0dc6b2cedda, type: 3}
+  starMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  bodySortingOrder: -5
+--- !u!4 &949405079
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949405077}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1226710279
 GameObject:
   m_ObjectHideFlags: 0
@@ -1139,61 +1194,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &2124080025
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2124080027}
-  - component: {fileID: 2124080026}
-  m_Layer: 0
-  m_Name: AsteroidField
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2124080026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2124080025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab5c866326946e144bfd71f1e0e3ce4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.World.AsteroidField
-  asteroidPrefabs:
-  - {fileID: 1706418633416834267, guid: c806d3a60c286c74aa03c6e995b890bd, type: 3}
-  - {fileID: 4852346150498250, guid: ac741c3e402f0c144a92f6392be616be, type: 3}
-  - {fileID: 596100281972246131, guid: f0b5d22e58ea4d240aec74c022549834, type: 3}
-  - {fileID: 9205388817179213630, guid: 99843010c52b6d643982f0dc6b2cedda, type: 3}
-  count: 40
-  innerRadius: 4
-  outerRadius: 20
-  maxDrift: 0.4
-  maxSpin: 30
-  seed: 12345
---- !u!4 &2124080027
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2124080025}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1205,5 +1205,5 @@ SceneRoots:
   - {fileID: 70019520}
   - {fileID: 870808333}
   - {fileID: 633542434}
-  - {fileID: 2124080027}
   - {fileID: 2353061}
+  - {fileID: 949405079}

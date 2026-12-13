@@ -115,3 +115,14 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 ## D2.1 — Flight tuning — DONE
 - Tester feedback (2026-12-12): "it looks and feels really good, we can move on." REVIEW.md had no open items.
 - No changes: StarterShip numbers stay (main 12 / reverse 6 / strafe 6 N, turn 270°/s, angular accel 900°/s², max 10 u/s, boost ×2 for 1.5 s, 4 s cooldown). Flight Assist keeps the "release W = stop" style; the tester didn't ask for the Elite-style alternative.
+
+## D2.2 — SystemData — DONE
+- What changed:
+  - `Assets/Scripts/World/SystemData.cs`: ScriptableObject (Create > EliteClone > System Data) with systemId, displayName, star (sprite, position, light color/radius/intensity), `planets` (name, sprite, position), `stations` (stationId, name, position), `asteroidBelt` (center, inner/outer radius, count, drift, spin, seed), `playerStart`, `jumpArrival`; `FindStation(id)`.
+  - `Assets/Scripts/World/SystemLoader.cs`: builds a SystemData under one `System_<id>` root. The star uses the unlit sprite material (full bright, blooms) plus a Point Light 2D. Planets are rotated so their lit side faces the star. Stations come from the station prefab (empty placeholders until D2.3). The belt goes through AsteroidField. The player is placed at the given position and the Cinemachine camera is told about the warp. `Unload()` destroys it all (for jumps). Exposes Current, Star, Planets, Stations and the `SystemLoaded` event (for nav HUD/minimap).
+  - `AsteroidField` now spawns from an `AsteroidBelt` when called (no more self-spawn on Start). The scene's test `AsteroidField` object is removed.
+  - `Assets/ScriptableObjects/Systems/SystemA_Halcyon.asset`: star at (0,0); Halcyon I (green, 120,40), Halcyon II (rust, -180,-90), Halcyon III (gas giant, 320,-260); stations `halcyon_agri` "Verdance Agri-Hub" (126,49) and `halcyon_rust` "Rustworks Yard" (-171,-82); belt ring 60–80 around the star, 140 rocks, seed 1001; player starts at (124,54) beside the Agri-Hub; jump arrival (0,-18).
+  - Generated placeholder sprites in `Assets/Art/Sprites/Celestial/` (dithered spheres, palette ramps only, 0 off-palette pixels). CREDITS.md updated.
+- How to test: Play. The green planet is just up-left of the start. Fly toward the middle of the system (down-left) to reach the asteroid ring and the star. Without the nav HUD (D2.6) things are hard to find; distances get tuned in D2.7.
+- Verified in Play mode: Halcyon loaded with the star, 3 planets (rotated 108°/297°/51° to face the star), 2 station placeholders at their positions, 140 asteroids, player at (124,54). Screenshots near the planet and star look right.
+- Problems: the first setup run happened while the Editor was in Play mode (the tester was playing), so the scene edit failed and the loader's `startingSystem` reference was saved empty. Reassigned it after Play mode was stopped. The builder scripts now check play mode first.

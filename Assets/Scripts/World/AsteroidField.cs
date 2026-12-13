@@ -3,37 +3,31 @@ using UnityEngine;
 namespace EliteClone.World
 {
     /// <summary>
-    /// Scatters pushable asteroid prefabs in a ring around this transform with a little drift and spin.
-    /// D2.2 drives this from SystemData (asteroid belt); for now the numbers are set on the component.
+    /// Scatters pushable asteroid prefabs in a ring (an AsteroidBelt from SystemData) with a little
+    /// drift and spin. Seeded, so a system's belt looks the same every time it loads.
     /// </summary>
     public class AsteroidField : MonoBehaviour
     {
-        [SerializeField] private GameObject[] asteroidPrefabs;
-        [SerializeField, Min(0)] private int count = 40;
-        [SerializeField, Min(0f)] private float innerRadius = 4f;
-        [SerializeField, Min(0f)] private float outerRadius = 30f;
-        [SerializeField, Min(0f)] private float maxDrift = 0.4f;
-        [SerializeField, Min(0f)] private float maxSpin = 30f;
-        [SerializeField] private int seed = 12345;
-
-        private void Start()
+        public void Spawn(GameObject[] prefabs, AsteroidBelt belt)
         {
-            if (asteroidPrefabs == null || asteroidPrefabs.Length == 0) return;
+            if (prefabs == null || prefabs.Length == 0 || belt == null || !belt.enabled) return;
 
             var state = Random.state;
-            Random.InitState(seed);
-            for (int i = 0; i < count; i++)
+            Random.InitState(belt.seed);
+            float inner2 = belt.innerRadius * belt.innerRadius;
+            float outer2 = belt.outerRadius * belt.outerRadius;
+            for (int i = 0; i < belt.count; i++)
             {
-                var prefab = asteroidPrefabs[Random.Range(0, asteroidPrefabs.Length)];
+                var prefab = prefabs[Random.Range(0, prefabs.Length)];
                 float angle = Random.value * Mathf.PI * 2f;
-                float dist = Mathf.Sqrt(Random.Range(innerRadius * innerRadius, outerRadius * outerRadius));
-                Vector2 pos = (Vector2)transform.position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * dist;
+                float dist = Mathf.Sqrt(Random.Range(inner2, outer2));
+                Vector2 pos = belt.center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * dist;
 
                 var rock = Instantiate(prefab, pos, Quaternion.Euler(0f, 0f, Random.value * 360f), transform);
                 if (rock.TryGetComponent<Rigidbody2D>(out var body))
                 {
-                    body.linearVelocity = Random.insideUnitCircle * maxDrift;
-                    body.angularVelocity = Random.Range(-maxSpin, maxSpin);
+                    body.linearVelocity = Random.insideUnitCircle * belt.maxDrift;
+                    body.angularVelocity = Random.Range(-belt.maxSpin, belt.maxSpin);
                 }
             }
             Random.state = state;
