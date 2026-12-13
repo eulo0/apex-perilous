@@ -204,3 +204,11 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
     - HighTech 1.15, 1.10, 1.20, 0.65, 0.75
 - How to test: in the markets (D3.4), compare the two Halcyon stations. Green prices are the good deals.
 - Decisions: markets have unlimited stock and prices don't move when you trade. The 8 t hold is the limit for now. Mining and HighTech are ready for Systems B and C.
+
+## D3.3 — Cargo — DONE
+- What changed:
+  - `ShipData.cargoCapacity` (StarterShip 8 t).
+  - `Assets/Scripts/Ship/Cargo.cs` on Ship.prefab (pirates have one too, for loot later). Tracks tons and total paid per commodity, with average paid, `Add`/`Remove` (removing gives back the matching share of what was paid), `Clear`, `Capacity = ShipData + BonusCapacity` (for the Cargo Rack upgrade), and a `Changed` event.
+  - `Assets/Scripts/Economy/Trade.cs`: `MaxBuy`, `Buy`, `Sell` (returns income and profit) between Wallet, Cargo and StationMarket.
+- How to test: through the market (D3.4). Cargo fills up to 8/8 t and Buy then says HOLD FULL.
+- Verified (with D3.4): bought 8 t of Food for 224 CR, then held food:8 at 28.0 average. Selling 8 at 49 gave +168 profit and emptied the hold.

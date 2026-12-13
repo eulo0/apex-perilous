@@ -11740,6 +11740,7 @@ GameObject:
   - component: {fileID: 5779539425830447250}
   - component: {fileID: 4040037089196810829}
   - component: {fileID: 8272681101298482304}
+  - component: {fileID: 6326338608378226250}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -11929,3 +11930,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b0882ed95fdaa74d88ea0e27aa737c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.Health
+--- !u!114 &6326338608378226250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7739275669545911292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1d4a68f6efc57847b948e0c19c83884, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.Cargo

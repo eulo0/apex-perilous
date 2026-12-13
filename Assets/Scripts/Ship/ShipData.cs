@@ -45,6 +45,10 @@ namespace EliteClone.Ship
         [Tooltip("Thrust fraction left when the tank is empty, so the ship can limp to a station.")]
         [Range(0f, 1f)] public float emptyTankThrust = 0.15f;
 
+        [Header("Cargo")]
+        [Tooltip("Cargo hold size in tons (1 commodity unit = 1 ton).")]
+        [Min(0)] public int cargoCapacity = 8;
+
         [Header("Hull")]
         [Min(1f)] public float hullMax = 100f;
         [Tooltip("Impacts slower than this (u/s) do no hull damage.")]
