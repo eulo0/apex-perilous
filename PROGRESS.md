@@ -257,3 +257,7 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
   - Game.unity: adds MarketUI (D3.4) to StationMenuCanvas and the StatusHud object.
 - How to test: fly. The top-right shows your credits and cargo, and both update after trading. Burn fuel or take hull damage and watch them count down, going red when low.
 - Verified in Play mode: after the trade loop, it showed "632 CR / CARGO 8/8 t / FUEL 100/100 / HULL 100/100".
+
+## Day 3 wrap-up — DONE
+- TEST.md rewritten for Day 3 (trade loop, market controls, what to judge).
+- Web build: Succeeded, 0 errors / 0 warnings, 11.1 MB build. `Builds/ApexPerilous-Web-Day3.zip` is 10.6 MB, with forward-slash paths and index.html at the root.
