@@ -34,3 +34,12 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 - How to test: Play, then compare the spinning ship with the static one. Its edges should stay chunky (whole pixels at 480×270), never smooth or blurry. Bright pixels glow faintly.
 - Decisions: Upscale RT with Bloom was confirmed to work. Game-view captures with Volume weight 1 vs 0 differ around the sprites, so post-processing runs at 480×270 (chunky bloom that suits pixel art, and cheap on web). Windowbox gives black bars when the window isn't an integer multiple of 480×270; the 960×540 itch embed is exactly 2×. Kept URP HDR on so Light2D intensities above 1 can bloom later (engine glow).
 - Reverted an unrelated Unity side effect (the build removed InputSystem_Actions from Preloaded Assets); D1.7 replaces that asset.
+
+## D1.6 — ShipData + ship prefab — DONE
+- What changed:
+  - `Assets/Scripts/Ship/ShipData.cs` (`EliteClone.Ship`): ScriptableObject (Create > EliteClone > Ship Data) with displayName, sprite, mass, mainThrust, reverseThrust, strafeThrust, maxTurnRate (deg/s), angularAccel (deg/s²), maxSpeed (u/s), boostMultiplier, boostDuration, boostCooldown.
+  - `Assets/Scripts/Ship/ShipBody.cs`: holds the ShipData and applies it on Awake (mass, gravity 0, drag 0, sprite). Other ship components (thrusters, FA, weapons) read `Data` and `Body` from it. `SetData()` supports ship buying later.
+  - `Assets/ScriptableObjects/Ships/StarterShip.asset`: mass 1, main 12 N, reverse 6, strafe 6, turn 270°/s, angular accel 900°/s², max speed 10 u/s, boost ×2 for 1.5 s, 4 s cooldown. First-guess numbers, tuned in D1.8–D1.10 and D2.1.
+  - `Assets/Prefabs/Ship.prefab`: root with Rigidbody2D (gravity 0, drag 0, Interpolate, Continuous), CircleCollider2D r=0.4, ShipBody; child "Sprite" with SpriteRenderer (Kenney ship_0012, grey hull, faces +Y).
+- How to test: open the Ship prefab; the Rigidbody2D shows gravity 0 and damping 0, and ShipBody points at StarterShip.
+- Decisions: the sprite sits on a child so visual effects (tilt, flash) don't touch physics. A circle collider gives smooth bumps against asteroids. Player vs pirate "brains" get added on top of this prefab later.

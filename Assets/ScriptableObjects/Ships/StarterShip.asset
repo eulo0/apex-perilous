@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dea79187c8835344c8b4bafa5c3dd6c2, type: 3}
+  m_Name: StarterShip
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.ShipData
+  displayName: Starter Ship
+  sprite: {fileID: 5341285016842376560, guid: 330bebd22063d114e95aa97aa0dcef28, type: 3}
+  mass: 1
+  mainThrust: 12
+  reverseThrust: 6
+  strafeThrust: 6
+  maxTurnRate: 270
+  angularAccel: 900
+  maxSpeed: 10
+  boostMultiplier: 2
+  boostDuration: 1.5
+  boostCooldown: 4
