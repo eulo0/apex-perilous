@@ -41,7 +41,7 @@ namespace EliteClone.Ship
         [Header("Fuel")]
         [Min(0f)] public float fuelCapacity = 100f;
         [Tooltip("Fuel per second at full thrust on one axis (boost multiplies it).")]
-        [Min(0f)] public float fuelPerSecond = 1f;
+        [Min(0f)] public float fuelPerSecond = 0.4f;
         [Tooltip("Thrust fraction left when the tank is empty, so the ship can limp to a station.")]
         [Range(0f, 1f)] public float emptyTankThrust = 0.15f;
 

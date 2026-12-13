@@ -248,7 +248,7 @@ namespace EliteClone.UI
                 }
             }
 
-            SeparateLabels(viewCentre.y);
+            SeparateLabels(viewCentre, viewHalf + Vector2.one * edgeMargin);
             shipMarker.localRotation = Quaternion.Euler(0f, 0f, player.eulerAngles.z);
         }
 
@@ -256,14 +256,14 @@ namespace EliteClone.UI
         /// Labels of targets in the same direction (e.g. a station next to its planet) would sit on top of
         /// each other: push each later label toward the screen's vertical centre until it is clear.
         /// </summary>
-        private void SeparateLabels(float centreY)
+        private void SeparateLabels(Vector2 viewCentre, Vector2 viewHalf)
         {
             placed.Clear();
             foreach (var m in markers)
             {
                 if (m.label == null || m.target == null) continue;
-                Vector2 pos = m.label.anchoredPosition;
-                float step = pos.y > centreY ? -LabelHeight : LabelHeight;
+                Vector2 pos = ClampToView(m.label.anchoredPosition, m.halfWidth, viewCentre, viewHalf);
+                float step = pos.y > viewCentre.y ? -LabelHeight : LabelHeight;
                 for (int tries = 0; tries < 6; tries++)
                 {
                     bool overlap = false;
@@ -279,9 +279,19 @@ namespace EliteClone.UI
                     if (!overlap) break;
                     pos.y += step;
                 }
-                m.label.anchoredPosition = pos;
+                m.label.anchoredPosition = ClampToView(pos, m.halfWidth, viewCentre, viewHalf);
                 placed.Add(m);
             }
+        }
+
+        /// <summary>Keep a whole label inside the camera's view rect (canvas units).</summary>
+        private static Vector2 ClampToView(Vector2 pos, float halfWidth, Vector2 viewCentre, Vector2 viewHalf)
+        {
+            float maxX = Mathf.Max(0f, viewHalf.x - halfWidth);
+            float maxY = Mathf.Max(0f, viewHalf.y - LabelHeight * 0.5f);
+            pos.x = viewCentre.x + Mathf.Clamp(pos.x - viewCentre.x, -maxX, maxX);
+            pos.y = viewCentre.y + Mathf.Clamp(pos.y - viewCentre.y, -maxY, maxY);
+            return pos;
         }
 
         /// <summary>Cached distance strings: no garbage while flying.</summary>

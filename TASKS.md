@@ -49,7 +49,7 @@ A new player, in one 15-minute session in a web browser on itch.io, can:
 - [x] **D2.4 Station menu UI**: on dock, show a panel (game paused behind it): Refuel, Repair, Market (placeholder), Upgrades (placeholder), Undock. Undock launches the ship out of the slot.
 - [x] **D2.5 Fuel + hull**: fuel drains with thrust (slowly) and is needed for jumps later. Refuel/repair cost credits. Player starts with 1,000 credits.
 - [x] **D2.6 Navigation HUD**: edge-of-screen arrows to stations and planets with names and distances. Small minimap.
-- [ ] **D2.7 Distances**: tune the system so flying station to station takes ~30–60 s at boost. No supercruise; scale the system to fit.
+- [x] **D2.7 Distances**: tune the system so flying station to station takes ~30–60 s at boost. No supercruise; scale the system to fit.
 
 ## Day 3 — Tue Dec 15: Economy
 - [ ] **D3.1 CommodityData**: 5 commodities (e.g. Food, Water, Metals, Electronics, Medicine) with base prices.

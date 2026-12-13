@@ -22,28 +22,28 @@ MonoBehaviour:
   planets:
   - displayName: Halcyon I
     sprite: {fileID: 5122355708264255579, guid: 773ac41351afab744baae61f621941b4, type: 3}
-    position: {x: 120, y: 40}
+    position: {x: 180, y: 60}
   - displayName: Halcyon II
     sprite: {fileID: -3487684410974107524, guid: 48b5271c1aa988043b6f1199acfd9005, type: 3}
-    position: {x: -180, y: -90}
+    position: {x: -270, y: -135}
   - displayName: Halcyon III
     sprite: {fileID: 6304155387246272475, guid: 97a6f2a7bc3486445813ce6f55ed6742, type: 3}
-    position: {x: 320, y: -260}
+    position: {x: 480, y: -390}
   stations:
   - stationId: halcyon_agri
     displayName: Verdance Agri-Hub
-    position: {x: 126, y: 49}
+    position: {x: 186, y: 69}
   - stationId: halcyon_rust
     displayName: Rustworks Yard
-    position: {x: -171, y: -82}
+    position: {x: -261, y: -127}
   asteroidBelt:
     enabled: 1
     center: {x: 0, y: 0}
-    innerRadius: 60
-    outerRadius: 80
-    count: 140
+    innerRadius: 95
+    outerRadius: 115
+    count: 210
     maxDrift: 0.4
     maxSpin: 30
     seed: 1001
-  playerStart: {x: 124, y: 54}
+  playerStart: {x: 184, y: 74}
   jumpArrival: {x: 0, y: -18}

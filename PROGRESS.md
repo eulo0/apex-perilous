@@ -173,3 +173,12 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
   - Generated white sprites in `Assets/Art/UI/` (nav_arrow, ui_disc, ui_ring, ui_dot, ui_ship_marker), tinted in code. Added to CREDITS.md.
 - How to test: fly around. The arrows at the screen edge point to each station and planet, with names and distances that count down as you approach. When a target comes on screen, its arrow disappears and the label sits under it. Use the minimap (top-right) to see where things are relative to you.
 - Verified in Play mode: 5 labelled markers and 6 minimap dots. Arrows pointed the right way from two spots, for example from (150,10) Verdance Agri-Hub was at the top edge at 46 and Halcyon III at the bottom at 319. Overlapping Rustworks Yard / Halcyon II labels were separated. 0 console errors.
+
+## D2.7 — Distances — DONE
+- What changed:
+  - `SystemA_Halcyon.asset` scaled 1.5× out from the star. Planets: Halcyon I (180,60), II (-270,-135), III (480,-390). Each station keeps its offset from its planet: Verdance Agri-Hub (186,69), Rustworks Yard (-261,-127). Player start (184,74). The belt moved to 95–115 with 210 rocks (same density). The jump arrival point near the star is unchanged.
+  - Fuel burn `fuelPerSecond` 1 → 0.4 (ShipData default and StarterShip).
+  - NavHud: labels are clamped inside the camera view, so long names near the side edges no longer run off.
+- How to test: undock from Verdance Agri-Hub and fly to Rustworks Yard using its arrow, pressing Shift whenever boost is ready. It should take about 40 s, or about 50 s without boost. The direct route passes the star and crosses the asteroid belt.
+- Verified in Play mode (autopilot, colliders off so asteroids don't skew the timing): slot-to-slot is 488 units. Spamming boost took 37.7 s (average 12.9 u/s, top 20.1). Without boost it works out to about 50 s at the 10 u/s cap. Both are inside the 30–60 s target.
+- Decisions: the first timing (324 units) gave 25.6 s and burned 23 fuel. Each boost speeds up to 20, and FA spends thrust braking back to 10. After the change, a fully boosted trip costs 13 fuel (of 100) and a cruising trip about 3, which is still "slow" but noticeable. Jump costs in D5.2 should be sized against this, e.g. 20–30 per jump. Systems B and C (Day 5) should use similar spacing: stations about 450–500 units apart.

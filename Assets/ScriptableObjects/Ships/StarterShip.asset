@@ -25,7 +25,7 @@ MonoBehaviour:
   boostDuration: 1.5
   boostCooldown: 4
   fuelCapacity: 100
-  fuelPerSecond: 1
+  fuelPerSecond: 0.4
   emptyTankThrust: 0.15
   hullMax: 100
   collisionDamageMinSpeed: 4
