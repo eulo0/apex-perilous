@@ -11,3 +11,8 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 - What changed: removed `com.unity.learn.iet-framework`, `com.unity.ai.assistant`, `com.unity.ai.inference`, `com.unity.visualscripting` and `com.unity.collab-proxy` through the Package Manager (manifest + lock). Deleted `Assets/Welcome/` plus the leftover `ProjectSettings/Packages/` folders of the removed packages, and cleared the stale `SENTIS_ANALYTICS_ENABLED` Standalone define. Added `com.unity.cinemachine` 6.6.0 (the built-in version for this editor). Active Input Handling was already `1` (Input System Package only). Committed the `.meta` files Unity generated for the Kenney placeholder art. `.gitignore` now ignores `/AgentScripts/` (Claude's scratch editor scripts).
 - How to test: open the project; the Console shows 0 errors; Window > Package Manager lists Cinemachine and none of the removed packages.
 - Notes: the remaining 2D template packages (animation, aseprite, psdimporter, spriteshape, tilemap, timeline, test-framework) are still installed. Unused modules can be trimmed before the size pass in D7.2.
+
+## D1.3 — Folders + scene — DONE
+- What changed: created the CLAUDE.md folder layout (Art/Sprites|VFX|UI, Audio, Prefabs, ScriptableObjects/{Ships,Weapons,Upgrades,Commodities,Systems}, Scripts/{Core,Ship,Combat,World,Economy,UI,Editor}), with `.gitkeep` files so empty folders survive a clone. Renamed `Assets/Scenes/SampleScene.unity` to `Game.unity` with AssetDatabase.MoveAsset (same GUID). Build Settings now list only `Game`.
+- How to test: open `Assets/Scenes/Game.unity`; the Hierarchy shows Main Camera and Global Light 2D.
+- Notes: `Assets/Settings/InputSystem_Actions.inputactions` stays until D1.7 replaces it with `Controls.inputactions`.
