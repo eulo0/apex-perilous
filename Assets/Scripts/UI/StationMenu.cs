@@ -26,8 +26,15 @@ namespace EliteClone.UI
         private PlayerShipInput playerInput;
         private Station station;
 
-        public bool IsOpen => panel != null && panel.activeSelf;
+        private bool open;
+        private bool subscreenOpen;
+
+        /// <summary>True from docking until undock, including while a sub-screen (market) is up.</summary>
+        public bool IsOpen => open;
         public Station CurrentStation => station;
+
+        /// <summary>Market button pressed. A market screen subscribes; without one a placeholder shows.</summary>
+        public event System.Action<StationMenu> MarketRequested;
 
         /// <summary>Raised when the menu opens; services (refuel, repair) hook their buttons here.</summary>
         public event System.Action<StationMenu> Opened;
@@ -40,7 +47,11 @@ namespace EliteClone.UI
             if (docking == null) docking = FindAnyObjectByType<PlayerShipInput>()?.GetComponent<ShipDocking>();
             if (docking != null) playerInput = docking.GetComponent<PlayerShipInput>();
 
-            marketButton.onClick.AddListener(() => SetInfo("MARKET: trading opens on Day 3."));
+            marketButton.onClick.AddListener(() =>
+            {
+                if (MarketRequested != null) MarketRequested(this);
+                else SetInfo("MARKET: not available.");
+            });
             upgradesButton.onClick.AddListener(() => SetInfo("UPGRADES: the shipyard opens on Day 6."));
             undockButton.onClick.AddListener(Undock);
             panel.SetActive(false);
@@ -63,6 +74,8 @@ namespace EliteClone.UI
             station = at;
             titleText.text = at.DisplayName.ToUpperInvariant();
             SetInfo("Docked. Choose a service.");
+            open = true;
+            subscreenOpen = false;
             panel.SetActive(true);
             GamePause.Request(this);
             Opened?.Invoke(this);
@@ -70,9 +83,20 @@ namespace EliteClone.UI
 
         public void SetInfo(string text) => infoText.text = text;
 
+        /// <summary>Hide the services panel while a sub-screen (market, upgrades) is shown, and show it again after.</summary>
+        public void SetSubscreen(bool shown)
+        {
+            if (!open) return;
+            subscreenOpen = shown;
+            panel.SetActive(!shown);
+            if (!shown) Opened?.Invoke(this); // refresh prices/status after trading
+        }
+
         private void Undock()
         {
-            if (!IsOpen) return;
+            if (!open) return;
+            open = false;
+            subscreenOpen = false;
             panel.SetActive(false);
             GamePause.Release(this);
             docking.Undock();
@@ -81,7 +105,7 @@ namespace EliteClone.UI
 
         private void Update()
         {
-            if (!IsOpen) return;
+            if (!open || subscreenOpen) return;
             var kb = Keyboard.current;
             if (kb == null) return;
             if (kb.digit1Key.wasPressedThisFrame) Press(refuelButton);

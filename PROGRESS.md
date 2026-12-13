@@ -212,3 +212,16 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
   - `Assets/Scripts/Economy/Trade.cs`: `MaxBuy`, `Buy`, `Sell` (returns income and profit) between Wallet, Cargo and StationMarket.
 - How to test: through the market (D3.4). Cargo fills up to 8/8 t and Buy then says HOLD FULL.
 - Verified (with D3.4): bought 8 t of Food for 224 CR, then held food:8 at 28.0 average. Selling 8 at 49 gave +168 profit and emptied the hold.
+
+## D3.4 — Market UI — DONE
+- What changed:
+  - `Assets/Scripts/UI/MarketUI.cs` on StationMenuCanvas, built in code with Resurrect 64 colors. Opens from the station menu's Market button (or 3) and hides the services panel. Esc/Backspace or the BACK button returns to it.
+    - One row per commodity: BUY, SELL, HOLD, PAID (average) and PROFIT/T if sold here. A buy price is green where the station produces the good, a sell price is green where it wants it. Profit is green when positive, red when negative (#1ebc73 / #e83b3b).
+    - Quantity: − / + / MAX buttons, or ←/→. Selecting a row defaults to selling everything you hold, or else buying as much as you can afford and fit.
+    - `[B] BUY n t · cost` and `[S] SELL n t · income` buttons (also B and S). The amounts are capped to what you can afford, fit, or hold. When a button can't be used it is greyed out with the reason: HOLD FULL / NO CREDITS / NONE IN HOLD.
+    - Profit preview: if you hold the good, "Sell 8 t here: paid 224 CR, get 392 CR → +168 CR (+75%)". If not, "Best sale in system: Rustworks Yard pays 49 CR/t (+75% on 28)", which helps new players find a route.
+    - A result line after each trade, plus a footer with credits and cargo used.
+  - `StationMenu`: `MarketRequested` event, `SetSubscreen(bool)` (hides the panel and ignores its 1–5/F keys while a sub-screen is up), and `IsOpen` now tracks the whole docked session.
+  - The scene wiring is in the D3.6 commit (one scene save for both).
+- How to test: dock at Verdance Agri-Hub, press 3. Food is green at 28. Press B to buy 8 t (224 CR). Esc, undock, fly to Rustworks Yard, dock, press 3, select FOOD, press S: +168 CR. Then select METALS, press B, and take them back to the Agri-Hub.
+- Verified in Play mode: the full loop above. Credits went 1000 → 776 → 1168 → 632 with 8 t of Metals. Electronics showed HOLD FULL (disabled), and selling Medicine with none in the hold said "You have no Medicine". Back returned to the services panel. 0 console errors.
