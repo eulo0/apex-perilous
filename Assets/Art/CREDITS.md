@@ -1,0 +1,6 @@
+# Asset credits
+
+| Asset | Author | Source | License | Location in project |
+|---|---|---|---|---|
+| Pixel Shmup 1.1 (placeholder ships, bullets, explosions, numbers) | Kenney | https://kenney.nl/assets/pixel-shmup | CC0 1.0 | Assets/Art/Placeholder/KenneyPixelShmup |
+| Resurrect 64 palette | Kerrie Lake | https://lospec.com/palette-list/resurrect-64 | Free palette (Lospec) | Assets/Art/Palette/resurrect-64.hex |
