@@ -106,6 +106,7 @@ GameObject:
   - component: {fileID: 7359033990250675322}
   - component: {fileID: 6121395734193105279}
   - component: {fileID: 3618067952216052484}
+  - component: {fileID: 1394004824927697245}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -231,3 +232,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.FlightAssist
   startOn: 1
+--- !u!114 &1394004824927697245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7739275669545911292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a29a38dc849ad59429cb2222ef127e04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.ShipBoost
