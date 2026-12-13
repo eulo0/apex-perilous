@@ -37,5 +37,19 @@ namespace EliteClone.Ship
         [Min(0f)] public float boostDuration = 1.5f;
         [Tooltip("Seconds after boost ends before it can be used again.")]
         [Min(0f)] public float boostCooldown = 4f;
+
+        [Header("Fuel")]
+        [Min(0f)] public float fuelCapacity = 100f;
+        [Tooltip("Fuel per second at full thrust on one axis (boost multiplies it).")]
+        [Min(0f)] public float fuelPerSecond = 1f;
+        [Tooltip("Thrust fraction left when the tank is empty, so the ship can limp to a station.")]
+        [Range(0f, 1f)] public float emptyTankThrust = 0.15f;
+
+        [Header("Hull")]
+        [Min(1f)] public float hullMax = 100f;
+        [Tooltip("Impacts slower than this (u/s) do no hull damage.")]
+        [Min(0f)] public float collisionDamageMinSpeed = 4f;
+        [Tooltip("Hull damage per u/s of impact speed above the minimum.")]
+        [Min(0f)] public float collisionDamagePerSpeed = 3f;
     }
 }

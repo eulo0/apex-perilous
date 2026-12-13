@@ -32,6 +32,10 @@ namespace EliteClone.Ship
         public float ThrustMultiplier { get; set; } = 1f;
         /// <summary>Speed cap multiplier used by assists (boost raises the cap). 1 = normal.</summary>
         public float SpeedCapMultiplier { get; set; } = 1f;
+        /// <summary>Engine power limit, e.g. reduced when out of fuel. 1 = full power.</summary>
+        public float PowerLimit { get; set; } = 1f;
+        /// <summary>Total thrust scale actually applied (boost × power limit).</summary>
+        public float EffectiveThrustScale => ThrustMultiplier * PowerLimit;
 
         /// <summary>Final local thrust command applied last step (x strafe, y forward), -1..1. For VFX/audio.</summary>
         public Vector2 AppliedCommand { get; private set; }
@@ -85,7 +89,7 @@ namespace EliteClone.Ship
 
             float forwardForce = command.y >= 0f ? command.y * data.mainThrust : command.y * data.reverseThrust;
             float strafeForce = command.x * data.strafeThrust;
-            body.AddForce((Forward * forwardForce + Right * strafeForce) * ThrustMultiplier);
+            body.AddForce((Forward * forwardForce + Right * strafeForce) * EffectiveThrustScale);
 
             if (targetSpin.HasValue)
             {

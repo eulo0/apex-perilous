@@ -1,4 +1,5 @@
 using System.Text;
+using EliteClone.Economy;
 using EliteClone.Ship;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,6 +20,9 @@ namespace EliteClone.UI
         private Text label;
         private FlightAssist flightAssist;
         private ShipBoost boost;
+        private Fuel fuel;
+        private Health health;
+        private Wallet wallet;
         private float nextRefresh;
         private readonly StringBuilder sb = new StringBuilder(128);
 
@@ -29,6 +33,9 @@ namespace EliteClone.UI
             {
                 flightAssist = ship.GetComponent<FlightAssist>();
                 boost = ship.GetComponent<ShipBoost>();
+                fuel = ship.GetComponent<Fuel>();
+                health = ship.GetComponent<Health>();
+                wallet = ship.GetComponent<Wallet>();
             }
             BuildLabel();
         }
@@ -47,6 +54,10 @@ namespace EliteClone.UI
             else if (boost.Current == ShipBoost.State.Ready) sb.Append("READY  [SHIFT]");
             else if (boost.IsBoosting) sb.Append("ACTIVE ").Append(boost.TimeRemaining.ToString("0.0")).Append('s');
             else sb.Append("COOLDOWN ").Append(boost.TimeRemaining.ToString("0.0")).Append('s');
+            sb.Append('\n');
+            if (fuel != null) sb.Append("\nFUEL ").Append(fuel.Current.ToString("0")).Append(" / ").Append(fuel.Capacity.ToString("0")).Append(fuel.IsEmpty ? "  EMPTY" : "");
+            if (health != null) sb.Append("\nHULL ").Append(health.Hull.ToString("0")).Append(" / ").Append(health.MaxHull.ToString("0"));
+            if (wallet != null) sb.Append("\nCREDITS ").Append(wallet.Credits);
             label.text = sb.ToString();
         }
 
@@ -67,7 +78,7 @@ namespace EliteClone.UI
             var rt = go.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
             rt.anchoredPosition = new Vector2(10f, -8f);
-            rt.sizeDelta = new Vector2(400f, 80f);
+            rt.sizeDelta = new Vector2(400f, 160f);
 
             label = go.AddComponent<Text>();
             label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");

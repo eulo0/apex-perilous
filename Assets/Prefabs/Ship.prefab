@@ -11738,6 +11738,8 @@ GameObject:
   - component: {fileID: 3618067952216052484}
   - component: {fileID: 1394004824927697245}
   - component: {fileID: 5779539425830447250}
+  - component: {fileID: 4040037089196810829}
+  - component: {fileID: 8272681101298482304}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -11903,3 +11905,27 @@ MonoBehaviour:
   glowFull: 0.7
   glowBoost: 1.3
   glowResponse: 12
+--- !u!114 &4040037089196810829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7739275669545911292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc8edf741f62dc4e8c31a9ce59fe440, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.Fuel
+--- !u!114 &8272681101298482304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7739275669545911292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b0882ed95fdaa74d88ea0e27aa737c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.Health

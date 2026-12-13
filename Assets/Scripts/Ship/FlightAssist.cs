@@ -43,7 +43,7 @@ namespace EliteClone.Ship
 
             // Thrust needed to close the error this step, as a fraction of what each thruster can give.
             float dt = Time.fixedDeltaTime;
-            float scale = body.mass / dt / Mathf.Max(thrusters.ThrustMultiplier, 0.0001f);
+            float scale = body.mass / dt / Mathf.Max(thrusters.EffectiveThrustScale, 0.0001f);
             float forwardForce = error.y >= 0f ? data.mainThrust : data.reverseThrust;
             command.y = Fraction(error.y * scale, forwardForce);
             command.x = Fraction(error.x * scale, data.strafeThrust);

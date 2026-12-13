@@ -47,7 +47,7 @@ A new player, in one 15-minute session in a web browser on itch.io, can:
 - [x] **D2.2 SystemData**: ScriptableObject describing one star system (name, star sprite, planets with positions, stations with positions and IDs). Build System A by hand: 1 star, 3 planets, 2 stations, an asteroid belt.
 - [x] **D2.3 Station**: slowly rotating station sprite with a docking slot. Press F within range to request docking; it's granted if speed is low. Landing works when the ship passes through the slot slowly and aligned, then snaps into a docked state.
 - [x] **D2.4 Station menu UI**: on dock, show a panel (game paused behind it): Refuel, Repair, Market (placeholder), Upgrades (placeholder), Undock. Undock launches the ship out of the slot.
-- [ ] **D2.5 Fuel + hull**: fuel drains with thrust (slowly) and is needed for jumps later. Refuel/repair cost credits. Player starts with 1,000 credits.
+- [x] **D2.5 Fuel + hull**: fuel drains with thrust (slowly) and is needed for jumps later. Refuel/repair cost credits. Player starts with 1,000 credits.
 - [ ] **D2.6 Navigation HUD**: edge-of-screen arrows to stations and planets with names and distances. Small minimap.
 - [ ] **D2.7 Distances**: tune the system so flying station to station takes ~30–60 s at boost. No supercruise; scale the system to fit.
 

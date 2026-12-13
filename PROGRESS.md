@@ -148,3 +148,16 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
   - `ThrusterAudio`: engine loop pauses while the game is paused.
 - How to test: dock (D2.3 steps). The panel appears, everything behind it freezes, and the engine hum stops. Click Market/Upgrades (or 3/4): a "coming" message. Press F or 5 (or click Undock): the ship slides out of the slot and you get control back after about a second.
 - Verified in Play mode: on dock the menu opened with title "VERDANCE AGRI-HUB", timeScale 0, station rotation frozen; Market shows its placeholder; Undock closed the menu, timeScale 1, ship launched at 5.0 u/s with FA off; after 1.3 s it was 6.39 units from the centre (hull radius 1.94), FA back on, then braked to 0.
+
+## D2.5 — Fuel + hull — DONE
+- What changed:
+  - `ShipData`: new Fuel fields (fuelCapacity 100, fuelPerSecond 1, emptyTankThrust 0.15) and Hull fields (hullMax 100, collisionDamageMinSpeed 4, collisionDamagePerSpeed 3). StarterShip uses these values.
+  - `Assets/Scripts/Ship/Fuel.cs` (on Ship.prefab, so pirates get it too): burns in proportion to the thrust actually applied, so the pilot, Flight Assist and boost all count, with boost burning extra. An empty tank drops engine power to 15% (`ShipThrusters.PowerLimit`), so you can limp to a station. `TrySpend` is ready for the jump cost (D5.2), and `Set` for saves.
+  - `Assets/Scripts/Ship/Health.cs` (on Ship.prefab): hull with Damage/Repair/SetHull and `Damaged`/`Destroyed` events. Hits above 4 u/s cost 3 hull per u/s over that. Shields come in D4.1 and death/respawn in D4.6.
+  - `ShipThrusters.PowerLimit` / `EffectiveThrustScale` (boost × power), with FlightAssist using the effective scale so braking stays exact when power is low.
+  - Economy: `EconomyRules` SO (`Assets/ScriptableObjects/EconomyRules.asset`: start 1,000 CR, fuel 3 CR/unit, repair 4 CR/hull point), `Wallet` (on PlayerShip), and `StationServices` (pricing plus a partial fill or repair if you can't afford the full one).
+  - `StationServicesUI` (on StationMenuCanvas): Refuel/Repair buttons show their price, or FULL / 100%. A status line shows credits, fuel and hull (#8fd3ff), and the info line gives the result ("Refuelled 63 units for 189 CR", "Not enough credits").
+  - DebugHud: FUEL / HULL / CREDITS lines.
+- How to test: watch FUEL in the top-left go down as you thrust or boost (about 5 per station trip). Ram an asteroid hard with FA off (Z) to lose hull. Dock: the Refuel/Repair buttons show prices; press 1 and 2 and the credits go down.
+- Verified in Play mode: start 1000 CR / 100 fuel / 100 hull. A 30 s boosted trip burned 5.0 fuel. With an empty tank, power was 0.15 and the ship reached only 1.8 u/s in 1 s. A 12 u/s crash took the hull from 100 to 76. In the menu, refuel 63 units cost 189 CR (1000→811) and repair 24 hull cost 96 CR (811→715), with labels switching to FULL/100%. With 10 CR and 50 fuel missing, it bought 3.3 units for 10 CR, and then said "Not enough credits".
+- Decisions: the fuel rate was raised from 0.2/s to 1/s after measuring, because FA coasts at the speed cap with almost no thrust, so 0.2/s barely moved the gauge. Jump fuel cost will be set in D5.2 against the 100 tank.
