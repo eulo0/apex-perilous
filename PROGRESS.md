@@ -111,3 +111,7 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 - REVIEW.md had no open items all day.
 - `TEST.md` written for the tester (flight feel, FA style, boost, shake, audio, bloom, black bars, performance).
 - Web build: Succeeded, 0 errors, 0 warnings, 10.8 MB, about 3.5 minutes. Upload zip: `Builds/ApexPerilous-Web-Day1.zip`. Ready for the human to upload to the itch.io draft.
+
+## D2.1 — Flight tuning — DONE
+- Tester feedback (2026-12-12): "it looks and feels really good, we can move on." REVIEW.md had no open items.
+- No changes: StarterShip numbers stay (main 12 / reverse 6 / strafe 6 N, turn 270°/s, angular accel 900°/s², max 10 u/s, boost ×2 for 1.5 s, 4 s cooldown). Flight Assist keeps the "release W = stop" style; the tester didn't ask for the Elite-style alternative.

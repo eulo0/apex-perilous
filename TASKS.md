@@ -43,7 +43,7 @@ A new player, in one 15-minute session in a web browser on itch.io, can:
 - [x] **D1.12 Juice**: thruster particles per direction, Point Light 2D engine glow, collision screen shake, thruster audio with pitch from thrust (starts after first click).
 
 ## Day 2 — Mon Dec 14: Flight tuning, star system, docking
-- [ ] **D2.1** Flight tuning from REVIEW.md / tester notes.
+- [x] **D2.1** Flight tuning from REVIEW.md / tester notes.
 - [ ] **D2.2 SystemData**: ScriptableObject describing one star system (name, star sprite, planets with positions, stations with positions and IDs). Build System A by hand: 1 star, 3 planets, 2 stations, an asteroid belt.
 - [ ] **D2.3 Station**: slowly rotating station sprite with a docking slot. Press F within range to request docking; it's granted if speed is low. Landing works when the ship passes through the slot slowly and aligned, then snaps into a docked state.
 - [ ] **D2.4 Station menu UI**: on dock, show a panel (game paused behind it): Refuel, Repair, Market (placeholder), Upgrades (placeholder), Undock. Undock launches the ship out of the slot.
