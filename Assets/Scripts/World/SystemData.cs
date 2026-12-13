@@ -52,6 +52,8 @@ namespace EliteClone.World
         public string stationId = "station";
         public string displayName = "Station";
         public Vector2 position;
+        [Tooltip("Sets the station's market prices (what it produces cheaply and what it pays well for).")]
+        public EliteClone.Economy.StationType type = EliteClone.Economy.StationType.Agricultural;
     }
 
     [Serializable]

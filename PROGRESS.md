@@ -191,3 +191,16 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 - What changed: `Assets/Scripts/Economy/CommodityData.cs` (SO: stable `id` for saves, `displayName`, `basePrice` per ton; 1 unit = 1 ton). Five assets in `Assets/ScriptableObjects/Commodities/`: Food 40, Water 25, Metals 90, Electronics 220, Medicine 160 CR.
 - How to test: nothing visible on its own. The prices show in the market (D3.4).
 - Notes: the ids (food, water, metals, electronics, medicine) are what saves will store, so don't rename them.
+
+## D3.2 — Station economy — DONE
+- What changed:
+  - `StationType` enum (Agricultural, Industrial, Mining, HighTech). `StationTypeProfile` SO (price multiplier per commodity: below 1 = produced here and cheap, above 1 = wanted here and pays well). Four assets in `Assets/ScriptableObjects/StationTypes/`.
+  - `MarketCatalog` SO (`Assets/ScriptableObjects/MarketCatalog.asset`): all commodities, the four profiles, and spread 0.1. A station charges base × multiplier × 1.05 (rounded up) and pays base × multiplier × 0.95 (rounded down), so buying and selling at the same station always loses a little.
+  - `StationMarket` component on Station.prefab. `SystemData.StationEntry.type` sets it through `Station.Init`. Verdance Agri-Hub = Agricultural, Rustworks Yard = Industrial.
+  - Multipliers (Food, Water, Metals, Electronics, Medicine):
+    - Agricultural 0.65, 0.80, 1.30, 1.25, 1.15
+    - Industrial 1.30, 1.20, 0.70, 0.85, 1.10
+    - Mining 1.25, 1.35, 0.60, 1.20, 1.25
+    - HighTech 1.15, 1.10, 1.20, 0.65, 0.75
+- How to test: in the markets (D3.4), compare the two Halcyon stations. Green prices are the good deals.
+- Decisions: markets have unlimited stock and prices don't move when you trade. The 8 t hold is the limit for now. Mining and HighTech are ready for Systems B and C.

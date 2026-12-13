@@ -33,9 +33,11 @@ MonoBehaviour:
   - stationId: halcyon_agri
     displayName: Verdance Agri-Hub
     position: {x: 186, y: 69}
+    type: 0
   - stationId: halcyon_rust
     displayName: Rustworks Yard
     position: {x: -261, y: -127}
+    type: 1
   asteroidBelt:
     enabled: 1
     center: {x: 0, y: 0}

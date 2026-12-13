@@ -53,7 +53,7 @@ A new player, in one 15-minute session in a web browser on itch.io, can:
 
 ## Day 3 — Tue Dec 15: Economy
 - [x] **D3.1 CommodityData**: 5 commodities (e.g. Food, Water, Metals, Electronics, Medicine) with base prices.
-- [ ] **D3.2 Station economy**: each station has a type (Agricultural, Industrial, Mining, High-Tech) that sets supply/demand multipliers, so buy low / sell high routes exist between stations.
+- [x] **D3.2 Station economy**: each station has a type (Agricultural, Industrial, Mining, High-Tech) that sets supply/demand multipliers, so buy low / sell high routes exist between stations.
 - [ ] **D3.3 Cargo**: ship cargo capacity from ShipData (start 8 tons). Cargo hold model.
 - [ ] **D3.4 Market UI**: buy/sell with quantity, current price, what you paid, profit preview, credits, cargo used.
 - [ ] **D3.5 Profit check**: at least one route in System A gives clear profit (~30%+). Log prices in PROGRESS.md.

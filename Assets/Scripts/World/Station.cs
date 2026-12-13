@@ -53,7 +53,11 @@ namespace EliteClone.World
         {
             StationId = entry.stationId;
             DisplayName = entry.displayName;
+            Type = entry.type;
+            if (TryGetComponent<EliteClone.Economy.StationMarket>(out var market)) market.Init(entry.type);
         }
+
+        public EliteClone.Economy.StationType Type { get; private set; }
 
         private void FixedUpdate()
         {
