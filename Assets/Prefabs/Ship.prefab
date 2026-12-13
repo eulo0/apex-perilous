@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 3217463776415631434}
   - component: {fileID: 34796590225769318}
   - component: {fileID: 7359033990250675322}
+  - component: {fileID: 6121395734193105279}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -204,3 +205,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.ShipBody
   data: {fileID: 11400000, guid: 2ebcecaf054a5e44dac29e82c7b777d6, type: 2}
   spriteRenderer: {fileID: 424528261880905703}
+--- !u!114 &6121395734193105279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7739275669545911292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2a22146e0a61340bfc536428f6324d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.ShipThrusters
