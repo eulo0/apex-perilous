@@ -15,6 +15,7 @@ namespace EliteClone.Ship
         [SerializeField, Range(0f, 1f)] private float stickDeadzone = 0.35f;
 
         private ShipThrusters thrusters;
+        private FlightAssist flightAssist;
         private Controls controls;
         private bool stickMode;
         private Vector2 lastPointer;
@@ -24,6 +25,7 @@ namespace EliteClone.Ship
         private void Awake()
         {
             thrusters = GetComponent<ShipThrusters>();
+            flightAssist = GetComponent<FlightAssist>();
             controls = new Controls();
             if (aimCamera == null) aimCamera = Camera.main;
         }
@@ -42,6 +44,7 @@ namespace EliteClone.Ship
             }
 
             var flight = controls.Flight;
+            if (flightAssist != null && flight.FlightAssist.WasPressedThisFrame()) flightAssist.Toggle();
             thrusters.SetThrottle(flight.Thrust.ReadValue<float>(), flight.Strafe.ReadValue<float>());
 
             Vector2 stick = flight.AimStick.ReadValue<Vector2>();
