@@ -23,3 +23,14 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 - How to test: upload the zip to itch.io as a private draft, kind of project = HTML, check "This file will be played in the browser", viewport 960×540. Open the draft page: the Unity loader runs, then a dark screen says "Apex Perilous / CLICK TO START". Clicking hides the overlay and shows the empty (dark blue) scene.
 - Notes: PowerShell 5.1 `Compress-Archive` writes backslash paths that break on itch.io, so the zip is made with Python's zipfile instead. Per TASKS.md, nothing past D1.4 starts until the draft is confirmed to load.
 - Verified 2026-12-12: the human uploaded the zip to a private itch.io draft (Kind = HTML, "played in the browser" ticked) and confirmed it loads and works.
+
+## D1.5 — Pixel camera — DONE (editor-verified; web check in today's TEST.md)
+- What changed:
+  - `Assets/Scripts/Editor/PixelArtImporter.cs`: AssetPostprocessor that forces every texture under `Assets/Art/` to Sprite, Point filter, uncompressed, no mipmaps, PPU 32. Reimported the Kenney pack (it was PPU 100, Bilinear, compressed).
+  - Main Camera: URP Pixel Perfect Camera (Assets PPU 32, ref 480×270, Grid Snapping = Upscale Render Texture, Crop Frame = Windowbox), ortho size 4.21875, post-processing ON, MSAA/AA off, background #2e222f (palette).
+  - `Assets/Settings/GameVolumeProfile.asset` + "Global Volume" in Game: Bloom (threshold 0.9, intensity 1.2, scatter 0.65, high-quality filtering off for web), Tonemapping = None so palette colors stay exact.
+  - Quality settings: anti-aliasing 0 and anisotropic filtering Disabled on all levels (Web uses "High").
+  - `Assets/Scripts/Core/Spinner.cs` + `PixelTest` group in Game: a spinning and a static ship_0001 for comparison (delete PixelTest once the real ship exists).
+- How to test: Play, then compare the spinning ship with the static one. Its edges should stay chunky (whole pixels at 480×270), never smooth or blurry. Bright pixels glow faintly.
+- Decisions: Upscale RT with Bloom was confirmed to work. Game-view captures with Volume weight 1 vs 0 differ around the sprites, so post-processing runs at 480×270 (chunky bloom that suits pixel art, and cheap on web). Windowbox gives black bars when the window isn't an integer multiple of 480×270; the 960×540 itch embed is exactly 2×. Kept URP HDR on so Light2D intensities above 1 can bloom later (engine glow).
+- Reverted an unrelated Unity side effect (the build removed InputSystem_Actions from Preloaded Assets); D1.7 replaces that asset.
