@@ -52,7 +52,7 @@ A new player, in one 15-minute session in a web browser on itch.io, can:
 - [x] **D2.7 Distances**: tune the system so flying station to station takes ~30–60 s at boost. No supercruise; scale the system to fit.
 
 ## Day 3 — Tue Dec 15: Economy
-- [ ] **D3.1 CommodityData**: 5 commodities (e.g. Food, Water, Metals, Electronics, Medicine) with base prices.
+- [x] **D3.1 CommodityData**: 5 commodities (e.g. Food, Water, Metals, Electronics, Medicine) with base prices.
 - [ ] **D3.2 Station economy**: each station has a type (Agricultural, Industrial, Mining, High-Tech) that sets supply/demand multipliers, so buy low / sell high routes exist between stations.
 - [ ] **D3.3 Cargo**: ship cargo capacity from ShipData (start 8 tons). Cargo hold model.
 - [ ] **D3.4 Market UI**: buy/sell with quantity, current price, what you paid, profit preview, credits, cargo used.

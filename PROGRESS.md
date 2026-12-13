@@ -186,3 +186,8 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 ## Day 2 wrap-up — DONE
 - TEST.md rewritten for Day 2 (stations, docking, menu, fuel/hull, navigation, trip length).
 - Web build: Succeeded, 0 errors / 0 warnings, 11.0 MB build. `Builds/ApexPerilous-Web-Day2.zip` was made with forward-slash paths and index.html at the root.
+
+## D3.1 — CommodityData — DONE
+- What changed: `Assets/Scripts/Economy/CommodityData.cs` (SO: stable `id` for saves, `displayName`, `basePrice` per ton; 1 unit = 1 ton). Five assets in `Assets/ScriptableObjects/Commodities/`: Food 40, Water 25, Metals 90, Electronics 220, Medicine 160 CR.
+- How to test: nothing visible on its own. The prices show in the market (D3.4).
+- Notes: the ids (food, water, metals, electronics, medicine) are what saves will store, so don't rename them.
