@@ -182,3 +182,7 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 - How to test: undock from Verdance Agri-Hub and fly to Rustworks Yard using its arrow, pressing Shift whenever boost is ready. It should take about 40 s, or about 50 s without boost. The direct route passes the star and crosses the asteroid belt.
 - Verified in Play mode (autopilot, colliders off so asteroids don't skew the timing): slot-to-slot is 488 units. Spamming boost took 37.7 s (average 12.9 u/s, top 20.1). Without boost it works out to about 50 s at the 10 u/s cap. Both are inside the 30–60 s target.
 - Decisions: the first timing (324 units) gave 25.6 s and burned 23 fuel. Each boost speeds up to 20, and FA spends thrust braking back to 10. After the change, a fully boosted trip costs 13 fuel (of 100) and a cruising trip about 3, which is still "slow" but noticeable. Jump costs in D5.2 should be sized against this, e.g. 20–30 per jump. Systems B and C (Day 5) should use similar spacing: stations about 450–500 units apart.
+
+## Day 2 wrap-up — DONE
+- TEST.md rewritten for Day 2 (stations, docking, menu, fuel/hull, navigation, trip length).
+- Web build: Succeeded, 0 errors / 0 warnings, 11.0 MB build. `Builds/ApexPerilous-Web-Day2.zip` was made with forward-slash paths and index.html at the root.

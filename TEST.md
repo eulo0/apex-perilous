@@ -1,17 +1,21 @@
-# TEST — Day 1 (Sun Dec 13): flight feel
+# TEST — Day 2 (Mon Dec 14): stations, docking, fuel, navigation
 
-Build: `Builds/ApexPerilous-Web-Day1.zip`. Upload it to the itch.io draft (replace the old file, keep
+Build: `Builds/ApexPerilous-Web-Day2.zip`. Upload it to the itch.io draft (replace the old file, keep
 "This file will be played in the browser" ticked, viewport 960×540) and play it **in the browser**.
 
-Everything is placeholder art. Today is only about **how flying feels**.
+Art is still placeholder. Today is about **finding a station, docking, and the station menu**.
 
 ## What changed today
-- A flyable ship with real momentum (Newtonian) and a **Flight Assist** toggle
-- **Boost** with a cooldown
-- A camera that follows the ship and leads a little in the direction you're moving
-- A 3-layer parallax starfield and ~40 asteroids you can shove around
-- Exhaust particles, an engine glow, an engine hum that rises with thrust, screen shake on crashes
-- Debug readout top-left: speed, FA state, boost state
+- **System A, Halcyon:** a star, 3 planets, an asteroid belt and **2 stations**, Verdance Agri-Hub
+  (you start next to it) and Rustworks Yard (on the far side of the star).
+- **Stations** turn slowly and have a docking slot (yellow hazard stripes) with two lights.
+- **Docking:** ask for permission with F, then fly into the slot slowly, nose first.
+- **Station menu** while docked: Refuel, Repair, Market (coming Day 3), Upgrades (coming Day 6), Undock.
+  The game is paused behind it.
+- **Fuel, hull and credits:** fuel burns slowly as you thrust, hard crashes damage the hull,
+  and you start with 1,000 credits.
+- **Navigation:** arrows at the screen edge point to every station and planet, with name and distance.
+  There's a minimap in the top-right corner.
 
 ## Controls
 | Key | Action |
@@ -19,38 +23,48 @@ Everything is placeholder art. Today is only about **how flying feels**.
 | Mouse | Ship turns to face the cursor |
 | W / S | Thrust forward / reverse |
 | A / D | Strafe left / right |
-| Shift | Boost (1.5 s, then 4 s cooldown) |
+| Shift | Boost |
 | Z | Flight Assist on/off |
+| **F** | **Request docking (near a station) / Undock (in the menu)** |
+| **1–5** | **Station menu: Refuel, Repair, Market, Upgrades, Undock** (or click) |
 
 ## Steps to try (and what should happen)
-1. **Load + click.** There's a loading bar, then "CLICK TO START". There must be no sound before you click.
-   After clicking you hear a quiet low hum.
-2. **FA on (default, HUD says `FA ON`).** Hold W: the ship speeds up to 10 and stops there.
-   Let go: it brakes to a stop by itself. Turn while moving: the sideways slide gets cancelled
-   (you'll see small side puffs doing it).
-3. **FA off (press Z, HUD says `FA OFF`).** Thrust, then let go: the ship drifts forever.
-   Turning doesn't change where you're going; you have to thrust against the drift. Press Z
-   again mid-drift: the ship brakes to a stop.
-4. **Strafe and reverse.** A/D slide sideways, S backs up. Small puffs come out of the matching side/front.
-5. **Boost.** Hold W and tap Shift: speed jumps to 20 for 1.5 s with a longer flame and a higher
-   engine pitch, then eases back to 10. The HUD counts the cooldown; Shift does nothing until `READY`.
-6. **Asteroids.** Fly into some. Small ones get knocked away, big ones barely move. A hard hit
-   kicks the camera; a gentle touch doesn't.
-7. **Camera.** Fly fast in circles and boost. The ship should stay smooth on screen with no
-   shaking or stutter, and the stars should slide at three different speeds.
-8. **Pixels.** Everything should look crisp and chunky (no blur), including the ship while it rotates.
+1. **Start.** Click to start. Top-left shows SPEED / FA / BOOST, then FUEL 100, HULL 100, CREDITS 1000.
+   A station is just off screen. Its arrow and the label "VERDANCE AGRI-HUB" with a small distance
+   are at the screen edge. The minimap shows dots: yellow = star, light blue = planets, cyan = stations,
+   white arrow = you.
+2. **Refused docking.** Fly fast past the station and press F: "too fast". Fly far away and press F:
+   "out of range". Both messages appear at the bottom of the screen.
+3. **Docking.** Get within about 20 units, slow down, press F: "docking granted", and the two slot lights
+   turn **green** (red before). Find the hazard-striped slot (it turns with the station), line up,
+   slow below 3 and drift in nose first. The ship snaps onto the pad and the **station menu** opens.
+4. **Try entering without permission** (before pressing F, or after the 90 s run out):
+   you get a hint "No docking clearance" and nothing happens.
+5. **Hull is solid.** Bump into the station's ring and solar panels: you can't pass through.
+6. **Station menu.** Everything behind it is frozen and the engine hum stops. The menu shows your credits,
+   fuel and hull. Refuel/Repair show a price, or FULL / 100%. Press 3 or 4: a "coming later" message.
+7. **Undock.** Press F or 5 (or click Undock): the ship slides straight out of the slot and you get
+   control back after about a second.
+8. **Fuel and hull.** Boost around for a while: FUEL goes down slowly (a station-to-station trip costs
+   about 3–13). Turn FA off (Z) and ram an asteroid hard: HULL drops. Gentle bumps don't hurt.
+   Dock again and press 1 and 2: the fuel and hull fill up and the credits go down
+   (fuel 3 CR per unit, repair 4 CR per hull point).
+9. **Fly to the other station.** Follow the "RUSTWORKS YARD" arrow. With boost spammed it takes about
+   40 s, or about 50 s without boost. You'll pass the star and cross the asteroid belt on the way.
+   The distance should count down, and when it comes on screen the arrow turns into a label under it.
 
-## What to judge (please answer these)
-- **Turning:** does facing the mouse feel too slow, too fast, or right? (max 270°/s now)
-- **Acceleration / top speed:** does 10 u/s feel sluggish or too twitchy? Does boost feel worth using?
-- **Flight Assist style:** with FA on, letting go of W **stops** the ship. Do you like that, or
-  should FA only kill sideways drift and spin while keeping your forward speed (more like Elite)?
-- **FA off:** fun-hard or just annoying?
-- **Screen shake:** too strong, too weak, or right on a hard crash?
-- **Engine sound:** pleasant or irritating after a few minutes? Too loud?
-- **Look:** is the glow (bloom) on bright stars and the engine nice, or too much / too little?
-- **Black bars:** in fullscreen on your monitor, are there black borders? (The game keeps exact
-  pixel scaling, so bars can appear when the screen isn't a multiple of 480×270.)
-- **Performance:** any stutter or hitching in the browser? Which browser did you use?
+## What to judge
+- **Docking:** is lining up with a rotating slot fun, or fiddly? Is the 3 u/s landing speed too strict?
+  Is the slot easy to spot? Are the green and red lights visible enough?
+- **Scraping the station ring** drags your ship around a bit. Annoying, or fine?
+- **Trip length:** does 40–50 s between stations feel right, too long, or too empty?
+- **Navigation:** can you always tell where to go? Are the labels readable, or do they get in the way?
+  Is the minimap useful?
+- **Station menu:** is it clear? Do the mouse and the 1–5 keys both work?
+- **Fuel:** too fast, too slow, or don't care yet? (It matters later because jumps will cost fuel.)
+- Any hitches, stutters, or text you can't read.
 
-Write notes in any form. They go into REVIEW.md for tomorrow's tuning task (D2.1).
+## Known / not yet
+- Market and Upgrades are placeholders (Day 3 / Day 6). There are no pirates, weapons or saving yet.
+- At 0 hull nothing happens yet (death comes Day 4).
+- The black borders around the picture are intentional (sharp pixel scaling). Fullscreen makes the picture bigger.
