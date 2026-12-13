@@ -225,3 +225,27 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
   - The scene wiring is in the D3.6 commit (one scene save for both).
 - How to test: dock at Verdance Agri-Hub, press 3. Food is green at 28. Press B to buy 8 t (224 CR). Esc, undock, fly to Rustworks Yard, dock, press 3, select FOOD, press S: +168 CR. Then select METALS, press B, and take them back to the Agri-Hub.
 - Verified in Play mode: the full loop above. Credits went 1000 → 776 → 1168 → 632 with 8 t of Metals. Electronics showed HOLD FULL (disabled), and selling Medicine with none in the hold said "You have no Medicine". Back returned to the services panel. 0 console errors.
+
+## D3.5 — Profit check — DONE
+- Prices in System A (buy / sell, CR per ton):
+
+  | Commodity | Verdance Agri-Hub (Agricultural) | Rustworks Yard (Industrial) |
+  |---|---|---|
+  | Food | 28 / 24 | 55 / 49 |
+  | Water | 21 / 19 | 32 / 28 |
+  | Metals | 123 / 111 | 67 / 59 |
+  | Electronics | 289 / 261 | 197 / 177 |
+  | Medicine | 194 / 174 | 185 / 167 |
+
+- Routes (8 t hold):
+
+  | Route | Buy → sell | Margin | Profit per load | Cost of a full load |
+  |---|---|---|---|---|
+  | Food Agri → Rust | 28 → 49 | +75% | +168 | 224 |
+  | Water Agri → Rust | 21 → 28 | +33% | +56 | 168 |
+  | Metals Rust → Agri | 67 → 111 | +66% | +352 | 536 |
+  | Electronics Rust → Agri | 197 → 261 | +32% | +512 | 1,576 (not affordable at the start) |
+  | Medicine | none | loses both ways | — | — |
+
+- A round trip (Food out, Metals back) makes +520 CR for about 80–100 s of flying plus docking, minus about 6–40 CR of fuel. Within 15 minutes a new player should end up with roughly 3–4k CR. Day 6 upgrade prices should be set against that.
+- Verified in Play mode: bought Food at 28, sold at 49 for +168 (+75%), matching the table.
