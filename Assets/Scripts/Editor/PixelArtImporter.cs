@@ -24,6 +24,12 @@ namespace EliteClone.Editor
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
             importer.wrapMode = TextureWrapMode.Clamp;
+
+            // Full Rect meshes so sprites can be drawn Tiled (starfield) without warnings.
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+            importer.SetTextureSettings(settings);
         }
     }
 }

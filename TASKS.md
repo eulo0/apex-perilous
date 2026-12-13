@@ -39,7 +39,7 @@ A new player, in one 15-minute session in a web browser on itch.io, can:
 - [x] **D1.8 Newtonian thrusters**: forces in FixedUpdate from ShipData. FA off: drift forever, spin until countered.
 - [x] **D1.9 Flight Assist**: when ON, counter-thrust kills drift and spin with no input, caps speed at maxSpeed, using the same thrust limits. Toggle mid-flight works.
 - [x] **D1.10 Boost + camera**: boost with cooldown. Cinemachine follow with look-ahead, no jitter at speed.
-- [ ] **D1.11 Test field**: 2–3 layer parallax starfield, ~40 pushable asteroids. Debug HUD: speed, FA state, boost cooldown.
+- [x] **D1.11 Test field**: 2–3 layer parallax starfield, ~40 pushable asteroids. Debug HUD: speed, FA state, boost cooldown.
 - [ ] **D1.12 Juice**: thruster particles per direction, Point Light 2D engine glow, collision screen shake, thruster audio with pitch from thrust (starts after first click).
 
 ## Day 2 — Mon Dec 14: Flight tuning, star system, docking
