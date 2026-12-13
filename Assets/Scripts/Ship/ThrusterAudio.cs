@@ -20,6 +20,7 @@ namespace EliteClone.Ship
         private ShipThrusters thrusters;
         private AudioSource source;
         private float level;
+        private bool pausedByGame;
 
         private void Awake()
         {
@@ -34,7 +35,13 @@ namespace EliteClone.Ship
         private void Update()
         {
             if (!ClickToStart.HasStarted) return;
-            if (!source.isPlaying && source.clip != null) source.Play();
+            if (GamePause.IsPaused)
+            {
+                if (source.isPlaying) { source.Pause(); pausedByGame = true; }
+                return;
+            }
+            if (pausedByGame) { source.UnPause(); pausedByGame = false; }
+            else if (!source.isPlaying && source.clip != null) source.Play();
 
             Vector2 cmd = thrusters.AppliedCommand;
             float target = Mathf.Clamp01(Mathf.Max(Mathf.Abs(cmd.x), Mathf.Abs(cmd.y)));

@@ -18,5 +18,9 @@ namespace EliteClone.World
         [Range(0f, 180f)] public float landingAlignment = 35f;
         [Tooltip("Station rotation speed (deg/s).")]
         public float stationSpin = 8f;
+        [Tooltip("Speed (u/s) the ship is pushed out of the slot on undock.")]
+        [Min(0f)] public float launchSpeed = 5f;
+        [Tooltip("Seconds after undocking with Flight Assist and pilot input held off, so the ship clears the slot.")]
+        [Min(0f)] public float launchSeconds = 1f;
     }
 }

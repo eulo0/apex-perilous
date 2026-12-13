@@ -12,7 +12,9 @@ namespace EliteClone.Ship
     public class ShipDocking : MonoBehaviour
     {
         private ShipThrusters thrusters;
+        private FlightAssist flightAssist;
         private float nextHangarHint;
+        private float launchUntil = -1f;
 
         public bool IsDocked => DockedAt != null;
         public Station DockedAt { get; private set; }
@@ -22,7 +24,11 @@ namespace EliteClone.Ship
         /// <summary>Player-facing status text ("Docking granted", "Too fast"...).</summary>
         public event Action<string> Message;
 
-        private void Awake() => thrusters = GetComponent<ShipThrusters>();
+        private void Awake()
+        {
+            thrusters = GetComponent<ShipThrusters>();
+            flightAssist = GetComponent<FlightAssist>();
+        }
 
         /// <summary>F key: ask the nearest station for clearance.</summary>
         public void RequestDocking()
@@ -77,8 +83,11 @@ namespace EliteClone.Ship
             Docked?.Invoke(station);
         }
 
-        /// <summary>Leave the station: pushed out of the slot at <paramref name="launchSpeed"/>.</summary>
-        public void Undock(float launchSpeed)
+        /// <summary>
+        /// Leave the station: pushed straight out of the slot at the station's launch speed, with
+        /// Flight Assist and pilot input held off for launchSeconds so the ship clears the slot.
+        /// </summary>
+        public void Undock()
         {
             if (!IsDocked) return;
             var station = DockedAt;
@@ -88,8 +97,24 @@ namespace EliteClone.Ship
             body.simulated = true;
             body.position = transform.position;
             body.rotation = transform.eulerAngles.z;
-            body.linearVelocity = (Vector2)station.DockPoint.up * launchSpeed;
+            body.linearVelocity = (Vector2)station.DockPoint.up * station.Rules.launchSpeed;
+            body.angularVelocity = 0f;
+
+            launchUntil = Time.time + station.Rules.launchSeconds;
+            if (flightAssist != null) flightAssist.enabled = false;
             Undocked?.Invoke(station);
+        }
+
+        /// <summary>True for a moment after undocking while the ship coasts out of the slot.</summary>
+        public bool IsLaunching => launchUntil > 0f;
+
+        private void Update()
+        {
+            if (launchUntil > 0f && Time.time >= launchUntil)
+            {
+                launchUntil = -1f;
+                if (flightAssist != null) flightAssist.enabled = true;
+            }
         }
 
         private void LateUpdate()

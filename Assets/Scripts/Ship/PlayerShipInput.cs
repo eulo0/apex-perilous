@@ -40,7 +40,7 @@ namespace EliteClone.Ship
 
         private void Update()
         {
-            if (!ClickToStart.HasStarted || (docking != null && docking.IsDocked))
+            if (!ClickToStart.HasStarted || (docking != null && (docking.IsDocked || docking.IsLaunching)))
             {
                 thrusters.SetThrottle(0f, 0f);
                 thrusters.ClearAim();
