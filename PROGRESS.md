@@ -43,3 +43,21 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
   - `Assets/Prefabs/Ship.prefab`: root with Rigidbody2D (gravity 0, drag 0, Interpolate, Continuous), CircleCollider2D r=0.4, ShipBody; child "Sprite" with SpriteRenderer (Kenney ship_0012, grey hull, faces +Y).
 - How to test: open the Ship prefab; the Rigidbody2D shows gravity 0 and damping 0, and ShipBody points at StarterShip.
 - Decisions: the sprite sits on a child so visual effects (tilt, flash) don't touch physics. A circle collider gives smooth bumps against asteroids. Player vs pirate "brains" get added on top of this prefab later.
+
+## D1.7 — Controls — DONE
+- What changed: `Assets/Settings/Controls.inputactions`, one map "Flight" with control schemes KeyboardMouse and Gamepad:
+  | Action | Keyboard/mouse | Gamepad (optional) |
+  |---|---|---|
+  | Thrust (axis) | W / S | left stick Y |
+  | Strafe (axis) | D / A | left stick X |
+  | AimPoint (Vector2) | mouse/pointer position | — |
+  | AimStick (Vector2) | — | right stick |
+  | Boost | Left/Right Shift | LB |
+  | FlightAssist | Z | Y/North |
+  | Fire | LMB | RT |
+  | Interact (dock) | F | A/South |
+  | Map | M | Select |
+  | Pause | Esc | Start |
+  Wrapper code is generated to `Assets/Scripts/Core/Controls.cs` (`EliteClone.Core.Controls`; use `new Controls()`, then `.Flight.Thrust` etc.). Deleted the template's `InputSystem_Actions.inputactions`, and there are no project-wide actions now (Controls is the only input asset).
+- How to test: open Controls.inputactions in the Input Actions editor to see the bindings. Nothing reads them yet; D1.8 adds the player input brain.
+- Decisions: mouse aim and stick aim are separate actions because a screen position and a direction need different handling. The "ship turns toward cursor, capped by maxTurnRate" logic comes in D1.8.
