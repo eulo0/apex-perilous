@@ -17,6 +17,7 @@ namespace EliteClone.Ship
         private ShipThrusters thrusters;
         private FlightAssist flightAssist;
         private ShipBoost boost;
+        private ShipDocking docking;
         private Controls controls;
         private bool stickMode;
         private Vector2 lastPointer;
@@ -28,6 +29,7 @@ namespace EliteClone.Ship
             thrusters = GetComponent<ShipThrusters>();
             flightAssist = GetComponent<FlightAssist>();
             boost = GetComponent<ShipBoost>();
+            docking = GetComponent<ShipDocking>();
             controls = new Controls();
             if (aimCamera == null) aimCamera = Camera.main;
         }
@@ -38,7 +40,7 @@ namespace EliteClone.Ship
 
         private void Update()
         {
-            if (!ClickToStart.HasStarted)
+            if (!ClickToStart.HasStarted || (docking != null && docking.IsDocked))
             {
                 thrusters.SetThrottle(0f, 0f);
                 thrusters.ClearAim();
@@ -46,6 +48,7 @@ namespace EliteClone.Ship
             }
 
             var flight = controls.Flight;
+            if (docking != null && flight.Interact.WasPressedThisFrame()) docking.RequestDocking();
             if (flightAssist != null && flight.FlightAssist.WasPressedThisFrame()) flightAssist.Toggle();
             if (boost != null && flight.Boost.WasPressedThisFrame()) boost.TryBoost();
             thrusters.SetThrottle(flight.Thrust.ReadValue<float>(), flight.Strafe.ReadValue<float>());

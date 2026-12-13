@@ -7,3 +7,4 @@
 | Starfield layers (stars_far/mid/near) and asteroids (small/medium/large/large_b), placeholder | Generated for this project by script (Claude Code), Resurrect 64 colors only | — | CC0 1.0 (original work) | Assets/Art/Sprites/Starfield, Assets/Art/Sprites/Asteroids |
 | Particle pixel (particle_px) | Generated for this project (Claude Code) | — | CC0 1.0 (original work) | Assets/Art/VFX |
 | Star and planets (star_yellow, planet_verdant, planet_rust, planet_gas), placeholder | Generated for this project by script (Claude Code), Resurrect 64 colors only | — | CC0 1.0 (original work) | Assets/Art/Sprites/Celestial |
+| Station ring with docking slot (station_ring), placeholder | Generated for this project by script (Claude Code), Resurrect 64 colors only | — | CC0 1.0 (original work) | Assets/Art/Sprites/Stations |

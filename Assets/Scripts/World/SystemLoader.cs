@@ -110,6 +110,7 @@ namespace EliteClone.World
             go.name = "Station_" + station.stationId;
             go.transform.SetParent(root, true);
             go.transform.position = station.position;
+            if (go.TryGetComponent<Station>(out var component)) component.Init(station);
             stationTransforms.Add(go.transform);
         }
 

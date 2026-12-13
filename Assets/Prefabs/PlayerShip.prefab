@@ -71,6 +71,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7739275669545911292, guid: df81cff1c301f14488354a9b0795f615, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6371815379295661822}
+    - targetCorrespondingSourceObject: {fileID: 7739275669545911292, guid: df81cff1c301f14488354a9b0795f615, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 827623872965098917}
   m_SourcePrefab: {fileID: 100100000, guid: df81cff1c301f14488354a9b0795f615, type: 3}
 --- !u!1 &4403704359735644380 stripped
 GameObject:
@@ -274,3 +277,15 @@ MonoBehaviour:
   minImpactSpeed: 1.5
   forcePerSpeed: 0.04
   maxForce: 0.5
+--- !u!114 &827623872965098917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4403704359735644380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ae780deb688289479013cd4dea9da3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.Ship.ShipDocking

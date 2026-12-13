@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2353061}
   - component: {fileID: 2353060}
+  - component: {fileID: 2353062}
   m_Layer: 0
   m_Name: DebugHud
   m_TagString: Untagged
@@ -166,6 +167,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2353062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2353059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c477bf25c81f9f43bcf4dc5255e8afc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteClone.UI.HudMessage
+  docking: {fileID: 0}
+  holdSeconds: 3.5
+  textColor: {r: 0.56078434, g: 0.972549, b: 0.8862745, a: 1}
 --- !u!1 &16640089
 GameObject:
   m_ObjectHideFlags: 0
@@ -388,8 +404,8 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.28156224
-    y: 0.2332016
+    x: 0.07266122
+    y: 0.20750989
     width: 0.43596733
     height: 0.5335969
   near clip plane: 0.3
@@ -847,7 +863,7 @@ MonoBehaviour:
   startingSystem: {fileID: 11400000, guid: bcb589fafe205a9428d65aa2daf21a19, type: 2}
   player: {fileID: 70019521}
   followCamera: {fileID: 870808332}
-  stationPrefab: {fileID: 0}
+  stationPrefab: {fileID: 4772685226781226355, guid: 338af2e9275cc3543a29a43ca19987d9, type: 3}
   asteroidPrefabs:
   - {fileID: 1706418633416834267, guid: c806d3a60c286c74aa03c6e995b890bd, type: 3}
   - {fileID: 4852346150498250, guid: ac741c3e402f0c144a92f6392be616be, type: 3}
