@@ -106,3 +106,8 @@ Claude Code appends one entry per task from TASKS.md (format in CLAUDE.md).
 - How to test: click to start; there's a low hum. W: orange exhaust from the rear, the hull glows warmer, the hum rises in pitch. S/A/D: small puffs from the front/sides. Shift: longer exhaust and higher pitch. Ram an asteroid at speed: the camera kicks.
 - Verified in Play mode: audio not playing and listener paused before the click; after it idle vol 0.08 / pitch 0.70, full thrust 0.44 / 1.14, boost pitch 1.40. Main exhaust 26 particles at full thrust, 52 boosting; reverse 0 while thrusting forward; left nozzle fires on strafe right. Impact at 12 u/s into a heavy rock: impulse active 15 frames, peak 22 px. Shake was then reduced (forcePerSpeed 0.06 → 0.04, max 0.8 → 0.5, about 15 px for a full-speed crash). Glow lowered (full 1.2 → 0.7, boost 2.2 → 1.3) because it washed the hull out to white.
 - Notes: juice numbers are serialized on the components (not in a ScriptableObject); move them to a data asset if the tester wants per-ship tuning.
+
+## Day 1 wrap-up
+- REVIEW.md had no open items all day.
+- `TEST.md` written for the tester (flight feel, FA style, boost, shake, audio, bloom, black bars, performance).
+- Web build: Succeeded, 0 errors, 0 warnings, 10.8 MB, about 3.5 minutes. Upload zip: `Builds/ApexPerilous-Web-Day1.zip`. Ready for the human to upload to the itch.io draft.
